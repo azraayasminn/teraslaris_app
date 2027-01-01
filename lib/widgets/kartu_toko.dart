@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:teraslaris_app/theme/app_colors.dart';
-import '../../../models/toko.dart';
+import '../models/toko.dart';
 
-class KartuToko extends StatefulWidget {
+class KartuToko extends StatelessWidget {
   final Toko toko;
   final bool dipilih;
   final VoidCallback onTap;
@@ -15,97 +15,86 @@ class KartuToko extends StatefulWidget {
   });
 
   @override
-  State<KartuToko> createState() => _KartuTokoState();
-}
-
-class _KartuTokoState extends State<KartuToko> {
-  bool _ditekan = false;
-
-  @override
   Widget build(BuildContext context) {
-    final dipilih = widget.dipilih;
-    final sudut = BorderRadius.circular(16);
-    const durasi = Duration(milliseconds: 220);
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Semantics(
         selected: dipilih,
         button: true,
         child: AnimatedScale(
-          scale: _ditekan ? 0.97 : 1,
-          duration: const Duration(milliseconds: 120),
-          child: AnimatedContainer(
-            duration: durasi,
-            decoration: BoxDecoration(
-              color: dipilih ? AppColors.hijauMuda : Colors.white,
-              borderRadius: sudut,
-              border: Border.all(
-                color: dipilih ? AppColors.hijau : AppColors.garis,
-                width: 1.5,
-              ),
+         scale: dipilih ? 1.02 : 1,
+         duration: const Duration(milliseconds: 260),
+         curve: Curves.easeOutBack,
+         child: Material(
+          animationDuration: const Duration(milliseconds: 260),
+          color: dipilih ? AppColors.hijauMuda : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(
+              color: dipilih ? AppColors.hijau : AppColors.garis,
+              width: dipilih ? 1.5 : 1,
             ),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                borderRadius: sudut,
-                onTap: widget.onTap,
-                onHighlightChanged: (v) => setState(() => _ditekan = v),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: widget.toko.warna,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(widget.toko.ikon,
-                            color: Colors.white, size: 28),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.toko.nama,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.hijau,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              widget.toko.deskripsi,
-                              style: const TextStyle(
-                                  fontSize: 13, color: AppColors.abu),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      AnimatedSwitcher(
-                        duration: durasi,
-                        transitionBuilder: (child, animasi) =>
-                            ScaleTransition(scale: animasi, child: child),
-                        child: Icon(
-                          dipilih
-                              ? Icons.radio_button_checked
-                              : Icons.radio_button_unchecked,
-                          key: ValueKey(dipilih),
-                          color: dipilih ? AppColors.hijau : AppColors.abu,
-                        ),
-                      ),
-                    ],
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      toko.foto,
+                      width: 56,
+                      height: 56,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          toko.nama,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            letterSpacing: 0,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.hijau,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          toko.deskripsi,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            letterSpacing: 0,
+                            color: AppColors.abu,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    transitionBuilder: (anak, anim) =>
+                        ScaleTransition(scale: anim, child: anak),
+                    child: Icon(
+                      dipilih
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      key: ValueKey(dipilih),
+                      color: dipilih ? AppColors.hijau : AppColors.abu,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
+         ),
         ),
       ),
     );
