@@ -5,6 +5,7 @@ import 'package:teraslaris_app/screens/pilih_toko_screen.dart';
 import 'package:teraslaris_app/theme/app_colors.dart';
 import 'package:teraslaris_app/widgets/lengkungan_painter.dart';
 import '../../widgets/logo_toko.dart';
+import '../../widgets/muncul.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -26,7 +27,12 @@ class _SplashScreenState extends State<SplashScreen> {
     if (!mounted) return;
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const PilihTokoScreen()),
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 500),
+        pageBuilder: (_, __, ___) => const PilihTokoScreen(),
+        transitionsBuilder: (_, animasi, __, child) =>
+            FadeTransition(opacity: animasi, child: child),
+      ),
     );
   }
 
@@ -38,34 +44,57 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const AnnotatedRegion<SystemUiOverlayStyle>(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: AppColors.hijau,
         body: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(painter: LengkunganPainter()),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 1, end: 0),
+                duration: const Duration(milliseconds: 1200),
+                curve: Curves.easeOutCubic,
+                child: const CustomPaint(painter: LengkunganPainter()),
+                builder: (_, nilai, anak) => Transform.translate(
+                  offset: Offset(0, 120 * nilai),
+                  child: anak,
+                ),
+              ),
             ),
             Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  LogoToko(ukuran: 90),
-                  SizedBox(height: 22),
-                  Text(
-                    'TerasLaris',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 40,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -1,
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: 1),
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeOutBack,
+                    child: const LogoToko(ukuran: 90),
+                    builder: (_, nilai, anak) =>
+                        Transform.scale(scale: nilai, child: anak),
+                  ),
+                  const SizedBox(height: 22),
+                  const Muncul(
+                    urutan: 3,
+                    child: Text(
+                      'TerasLaris',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 40,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -1,
+                      ),
                     ),
                   ),
-                  SizedBox(height: 8),
-                  Text(
-                    'Tetangga kompak, dagangan laris',
-                    style: TextStyle(color: Color(0xFFDCE8E2), fontSize: 15),
+                  const SizedBox(height: 8),
+                  const Muncul(
+                    urutan: 5,
+                    child: Text(
+                      'Tetangga kompak, dagangan laris',
+                      style:
+                          TextStyle(color: Color(0xFFDCE8E2), fontSize: 15),
+                    ),
                   ),
                 ],
               ),
