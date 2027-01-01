@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:teraslaris_app/theme/app_colors.dart';
-import '../../../models/toko.dart';
+import '../models/toko.dart';
 
 class KartuToko extends StatelessWidget {
   final Toko toko;
@@ -21,7 +21,12 @@ class KartuToko extends StatelessWidget {
       child: Semantics(
         selected: dipilih,
         button: true,
-        child: Material(
+        child: AnimatedScale(
+         scale: dipilih ? 1.02 : 1,
+         duration: const Duration(milliseconds: 260),
+         curve: Curves.easeOutBack,
+         child: Material(
+          animationDuration: const Duration(milliseconds: 260),
           color: dipilih ? AppColors.hijauMuda : Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -37,14 +42,14 @@ class KartuToko extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: toko.warna,
-                      borderRadius: BorderRadius.circular(12),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      toko.foto,
+                      width: 56,
+                      height: 56,
+                      fit: BoxFit.cover,
                     ),
-                    child: Icon(toko.ikon, color: Colors.white, size: 28),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -54,8 +59,9 @@ class KartuToko extends StatelessWidget {
                         Text(
                           toko.nama,
                           style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                            letterSpacing: 0,
+                            fontWeight: FontWeight.w800,
                             color: AppColors.hijau,
                           ),
                         ),
@@ -63,7 +69,8 @@ class KartuToko extends StatelessWidget {
                         Text(
                           toko.deskripsi,
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 12,
+                            letterSpacing: 0,
                             color: AppColors.abu,
                           ),
                         ),
@@ -71,16 +78,23 @@ class KartuToko extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Icon(
-                    dipilih
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_unchecked,
-                    color: dipilih ? AppColors.hijau : AppColors.abu,
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    transitionBuilder: (anak, anim) =>
+                        ScaleTransition(scale: anim, child: anak),
+                    child: Icon(
+                      dipilih
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      key: ValueKey(dipilih),
+                      color: dipilih ? AppColors.hijau : AppColors.abu,
+                    ),
                   ),
                 ],
               ),
             ),
           ),
+         ),
         ),
       ),
     );
