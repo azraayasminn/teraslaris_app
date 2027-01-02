@@ -7,7 +7,8 @@ import '../widgets/ikon_garis.dart';
 import '../widgets/muncul_bertahap.dart';
 import '../widgets/ilustrasi_bergerak.dart';
 import '../widgets/logo_toko.dart';
-import 'usulan_ai_screen.dart';
+import '../widgets/transisi_halaman.dart';
+import 'usulan_paket.dart';
 
 // Data sementara. Nanti diganti data dari server oleh Mobile 2.
 const _mitra = [
@@ -38,10 +39,7 @@ class _BerandaScreenState extends State<BerandaScreen> {
 
   void _kirim() {
     FocusScope.of(context).unfocus();
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const UsulanAiScreen()),
-    );
+    Navigator.push(context, transisiNaik(const UsulanPaketScreen()));
   }
 
   // Teks contoh, berbeda untuk tiap jenis toko
@@ -101,12 +99,19 @@ class _BerandaScreenState extends State<BerandaScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        MunculBertahap(tungguTransisi: true, urutan: 2, child: _kartuStok()),
+                        MunculBertahap(
+                            tungguTransisi: true,
+                            urutan: 2,
+                            child: _kartuStok()),
                         const SizedBox(height: 20),
-                        MunculBertahap(tungguTransisi: true, urutan: 3, child: _judulMitra()),
+                        MunculBertahap(
+                            tungguTransisi: true,
+                            urutan: 3,
+                            child: _judulMitra()),
                         const SizedBox(height: 12),
                         for (final (i, m) in _mitra.indexed)
-                          MunculBertahap(tungguTransisi: true, 
+                          MunculBertahap(
+                            tungguTransisi: true,
                             urutan: 4 + i,
                             child:
                                 _kartuMitra(m.nama, m.jam, m.jarak, m.foto),
@@ -117,7 +122,8 @@ class _BerandaScreenState extends State<BerandaScreen> {
                 ],
               ),
             ),
-            MunculBertahap(tungguTransisi: true, urutan: 6, child: _kotakPerintah()),
+            MunculBertahap(
+                tungguTransisi: true, urutan: 6, child: _kotakPerintah()),
           ],
         ),
       ),
@@ -126,70 +132,77 @@ class _BerandaScreenState extends State<BerandaScreen> {
 
   Widget _header() {
     return Stack(
-     children: [
-      Positioned.fill(
-        child: DecoratedBox(
-          key: widget.kunciHeader,
-          decoration: const BoxDecoration(
-            color: AppColors.hijau,
-            borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
-          ),
-        ),
-      ),
-      Padding(
-      padding: EdgeInsets.fromLTRB(20,
-          math.max(MediaQuery.paddingOf(context).top, 24) + 12, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          MunculBertahap(tungguTransisi: true, 
-            urutan: 0,
-            child: Row(
-              children: [
-                const LogoToko(ukuran: 30),
-                const SizedBox(width: 10),
-                Text('TerasLaris',
-                    style: _gaya(17, FontWeight.w700, Colors.white)),
-              ],
+      children: [
+        Positioned.fill(
+          child: DecoratedBox(
+            key: widget.kunciHeader,
+            decoration: const BoxDecoration(
+              color: AppColors.hijau,
+              borderRadius:
+                  BorderRadius.vertical(bottom: Radius.circular(28)),
             ),
           ),
-          const SizedBox(height: 17),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(20,
+              math.max(MediaQuery.paddingOf(context).top, 24) + 12, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: MunculBertahap(tungguTransisi: true, 
-                 urutan: 1,
-                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: 25),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Halo, Kak!',
-                          style:
-                              _gaya(16, FontWeight.w500, AppColors.kuning)),
-                      const SizedBox(height: 6),
-                      Text(widget.toko.nama,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: _gaya(30,
-                              FontWeight.w800, Colors.white, 1.17)),
-                      const SizedBox(height: 8),
-                      Text('Cari teman bundling\ndi sekitar ${_data.tempat}.',
-                          style: _gaya(13, FontWeight.w400,
-                              const Color(0xFFDCE8E2), 1.45)),
-                    ],
-                  ),
-                 ),
+              MunculBertahap(
+                tungguTransisi: true,
+                urutan: 0,
+                child: Row(
+                  children: [
+                    const LogoToko(ukuran: 30),
+                    const SizedBox(width: 10),
+                    Text('TerasLaris',
+                        style: _gaya(17, FontWeight.w700, Colors.white)),
+                  ],
                 ),
               ),
-              const MunculBertahap(tungguTransisi: true, urutan: 1, child: IlustrasiBergerak()),
+              const SizedBox(height: 17),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: MunculBertahap(
+                      tungguTransisi: true,
+                      urutan: 1,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 25),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Halo, Kak!',
+                                style: _gaya(
+                                    16, FontWeight.w500, AppColors.kuning)),
+                            const SizedBox(height: 6),
+                            Text(widget.toko.nama,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                                style: _gaya(
+                                    30, FontWeight.w800, Colors.white, 1.17)),
+                            const SizedBox(height: 8),
+                            Text(
+                                'Cari teman bundling\ndi sekitar ${_data.tempat}.',
+                                style: _gaya(13, FontWeight.w400,
+                                    const Color(0xFFDCE8E2), 1.45)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const MunculBertahap(
+                      tungguTransisi: true,
+                      urutan: 1,
+                      child: IlustrasiBergerak()),
+                ],
+              ),
             ],
           ),
-        ],
-      ),
-      ),
-     ],
+        ),
+      ],
     );
   }
 

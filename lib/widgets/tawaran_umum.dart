@@ -76,8 +76,8 @@ class Muncul extends StatelessWidget {
       builder: (_, t, anak) => Opacity(
         opacity: t,
         child: Transform.translate(
-          offset: Offset(0, 16 * (1 - t)),
-          child: anak,
+          offset: Offset(0, 32 * (1 - t)),
+          child: Transform.scale(scale: 0.94 + 0.06 * t, child: anak),
         ),
       ),
       child: child,
